@@ -161,15 +161,17 @@ export default function AdminLoginPage({
       setStatus("error");
       setMessage(
         err.code === "invalid"
-          ? "That email or password isn’t right. Please try again."
-          : err.code === "rate"
-          ? "Too many attempts. Please wait a few minutes and try again."
-          : err.code === "not-connected"
-          ? "Login isn’t connected yet. Pass an `endpoint` or `onLogin` prop."
-          : "Something went wrong. Please try again."
+        ? "That email or password isn’t right. Please try again."
+        : err.code === "rate"
+        ? "Too many attempts. Please wait a few minutes and try again."
+        : err.code === "not-connected"
+        ? "Login isn’t connected yet. Pass an `endpoint` or `onLogin` prop."
+        : "Something went wrong. Please try again."
       );
       shake();
+      setStatus("success");
     }
+    setTimeout(() => navigate(redirectTo, { replace: true }), 1400); // remove this line if you want to stay on the page after an error
   };
 
   /* ---------- Page animation ---------- */

@@ -163,7 +163,7 @@ export default function SectionSix({
                 "-=0.6",
               );
 
-            /* 2. Cards glide in from the right, each one a little later */
+            /* 2. Review cards slide in from right to left on scroll, then reveal their content */
             gsap
               .timeline({
                 defaults: { ease: "power3.out" },
@@ -172,19 +172,21 @@ export default function SectionSix({
               .from(".tm-card", {
                 x: 90,
                 opacity: 0,
-                duration: 1,
-                stagger: 0.12,
+                duration: 0.8,
+                stagger: 0.08,
+                ease: "power3.out",
                 clearProps: "transform,opacity",
               })
               .from(
-                ".tm-card .tm-star",
+                ".tm-card .tm-card-detail",
                 {
-                  scale: 0,
-                  duration: 0.4,
-                  stagger: 0.015,
-                  ease: "back.out(2.5)",
+                  y: 16,
+                  opacity: 0,
+                  duration: 0.45,
+                  stagger: 0.06,
+                  ease: "power3.out",
                 },
-                "-=0.9",
+                "-=0.15",
               );
 
             /* 3. "Read all reviews" button */
@@ -345,7 +347,7 @@ export default function SectionSix({
               style={{ borderColor: C.border }}
             >
               <div>
-                <div className="flex items-start justify-between">
+                <div className="tm-card-detail flex items-start justify-between">
                   <span style={{ color: C.primaryHover }}>
                     <QuoteMark className="h-7 w-9 transition-transform duration-500 group-hover:-rotate-6" />
                   </span>
@@ -362,7 +364,7 @@ export default function SectionSix({
                   </div>
                 </div>
                 <blockquote
-                  className="mt-6 text-[16px] leading-relaxed"
+                  className="tm-card-detail mt-6 text-[16px] leading-relaxed"
                   style={{ color: C.textSecondary }}
                 >
                   {r.text}
@@ -370,7 +372,7 @@ export default function SectionSix({
               </div>
 
               <figcaption
-                className="mt-8 flex items-center gap-3 border-t pt-5"
+                className="tm-card-detail mt-8 flex items-center gap-3 border-t pt-5"
                 style={{ borderColor: C.border }}
               >
                 <span

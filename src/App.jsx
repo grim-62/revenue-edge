@@ -1,6 +1,5 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useLayoutEffect, useRef } from "react";
 import { Outlet, Route, Routes, useLocation, useOutletContext, useParams } from "react-router-dom";
-import Loader from "./components/Loader";
 import Shaderbackground from "./components/Shaderbackground";
 import RootLayout from "./layouts/RootLayout";
 import Home from "./views/Home/Home";
@@ -19,6 +18,8 @@ const AdminOverview = lazy(() => import("./views/Admin/AdminOverview"));
 const AdminCareer = lazy(() => import("./views/Admin/AdminCareer"));
 const AdminInquiry = lazy(() => import("./views/Admin/AdminInquiry"));
 const AdminReview = lazy(() => import("./views/Admin/AdminReview"));
+
+const RouteChunk = ({ children }) => <Suspense fallback={null}>{children}</Suspense>;
 
 function AdminOverviewRoute() {
   const { roles, applications, reviews, onPatchReview } = useOutletContext();
@@ -89,39 +90,28 @@ const WrapperRootLayout = ({ children }) => {
   );
 };
 const App = () => {
-  const [isStarting, setIsStarting] = useState(true);
-
-  useEffect(() => {
-    const timeoutId = window.setTimeout(() => {
-      window.scrollTo(0, 0);
-      setIsStarting(false);
-    }, 1200);
-    return () => window.clearTimeout(timeoutId);
-  }, []);
-
   return (
     <>
-      {isStarting && <Loader fullScreen />}
-        <Routes>
+      <Routes>
           <Route element={<WrapperRootLayout />}>
             <Route path="/" element={<Home />} />
-            <Route path="/services" element={<Suspense fallback={<Loader fullScreen />}><ServicesPage /></Suspense>} />
-            <Route path="/service/:categorySlug" element={<Suspense fallback={<Loader fullScreen />}><ServiceCategoryRoute /></Suspense>} />
-            <Route path="/service/:categorySlug/:serviceSlug" element={<Suspense fallback={<Loader fullScreen />}><ServiceDetailRoute /></Suspense>} />
-            <Route path="/about" element={<Suspense fallback={<Loader fullScreen />}><AboutPage /></Suspense>} />
-            <Route path="/contact" element={<Suspense fallback={<Loader fullScreen />}><ContactPage /></Suspense>} />
-            <Route path="/careers" element={<Suspense fallback={<Loader fullScreen />}><CareerPage /></Suspense>} />
-            <Route path='/review' element={<Suspense fallback={<Loader fullScreen />}><ReviewsPage /></Suspense>} />
+            <Route path="/services" element={<RouteChunk><ServicesPage /></RouteChunk>} />
+            <Route path="/service/:categorySlug" element={<RouteChunk><ServiceCategoryRoute /></RouteChunk>} />
+            <Route path="/service/:categorySlug/:serviceSlug" element={<RouteChunk><ServiceDetailRoute /></RouteChunk>} />
+            <Route path="/about" element={<RouteChunk><AboutPage /></RouteChunk>} />
+            <Route path="/contact" element={<RouteChunk><ContactPage /></RouteChunk>} />
+            <Route path="/careers" element={<RouteChunk><CareerPage /></RouteChunk>} />
+            <Route path='/review' element={<RouteChunk><ReviewsPage /></RouteChunk>} />
           </Route>
-            <Route path='/admin/login' element={<Suspense fallback={<Loader fullScreen />}><AdminLoginPage /></Suspense>} />
-          <Route path="/admin" element={<Suspense fallback={<Loader fullScreen />}><AdminDashboard /></Suspense>}>
-            <Route index element={<Suspense fallback={<Loader fullScreen />}><AdminOverviewRoute /></Suspense>} />
-            <Route path="careers" element={<Suspense fallback={<Loader fullScreen />}><AdminCareerRoute /></Suspense>} />
-            <Route path="inquiries" element={<Suspense fallback={<Loader fullScreen />}><AdminInquiryRoute /></Suspense>} />
-            <Route path="reviews" element={<Suspense fallback={<Loader fullScreen />}><AdminReviewRoute /></Suspense>} />
+          <Route path='/admin/login' element={<RouteChunk><AdminLoginPage /></RouteChunk>} />
+          <Route path="/admin" element={<RouteChunk><AdminDashboard /></RouteChunk>}>
+            <Route index element={<RouteChunk><AdminOverviewRoute /></RouteChunk>} />
+            <Route path="careers" element={<RouteChunk><AdminCareerRoute /></RouteChunk>} />
+            <Route path="inquiries" element={<RouteChunk><AdminInquiryRoute /></RouteChunk>} />
+            <Route path="reviews" element={<RouteChunk><AdminReviewRoute /></RouteChunk>} />
           </Route>
-          <Route path="*" element={<Suspense fallback={<Loader fullScreen />}><NotFoundPage /></Suspense>} />
-        </Routes>
+          <Route path="*" element={<RouteChunk><NotFoundPage /></RouteChunk>} />
+      </Routes>
     </>
   );
 };
