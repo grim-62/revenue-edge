@@ -190,6 +190,8 @@ export default function SectionSix({
               );
 
             /* 3. "Read all reviews" button */
+
+          
             gsap.from(".tm-more", {
               y: 20,
               opacity: 0,
