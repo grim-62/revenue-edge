@@ -89,11 +89,11 @@ export default function SectionFour() {
 
   return (
     <section id="why-choose-us" ref={root} className="px-3 py-6 sm:px-5">
-      <div className="mx-auto max-w-[1400px] px-2 py-16 sm:px-6 md:py-24">
-        <div className="wc-head mx-auto flex max-w-2xl flex-col items-center text-center">
+      <div className="mx-auto max-w-[1760px] px-2 py-16 sm:px-6 md:py-24">
+        <div className="wc-head mx-auto flex max-w-3xl flex-col items-center text-center">
           <h2
             style={{ fontFamily: HEADING_FONT, color: C.primary }}
-            className="text-[clamp(2.2rem,5.4vw,4.75rem)] font-black uppercase leading-[1] tracking-[-0.035em]"
+            className="text-[clamp(2.2rem,5.4vw,4.75rem)] font-black font-bold uppercase leading-[1] tracking-[-0.035em]"
           >
             Why choose us?
           </h2>
@@ -103,7 +103,7 @@ export default function SectionFour() {
           </p>
         </div>
 
-        <div className="wc-grid mx-auto mt-14 grid max-w-6xl items-center gap-8 md:mt-20 lg:grid-cols-2 lg:gap-14">
+        <div className="wc-grid mx-auto mt-14 grid max-w-[1500px] items-center gap-8 md:mt-20 lg:grid-cols-2 lg:gap-14 xl:gap-24">
           {/* photo */}
           <div
             className="wc-photo relative aspect-[4/3] w-full overflow-hidden rounded-[1.75rem] border"

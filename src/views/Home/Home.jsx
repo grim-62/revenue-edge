@@ -5,6 +5,7 @@ import SectionFour from "./sections/SectionFour";
 import SectionFive from "./sections/SectionFive";
 import SectionSix from "./sections/SectionSix";
 import SectionSeven from "./sections/SectionSeven";
+import AssociationsSection from "./sections/AssociationsSection";
 
 const Home = () => {
   return (
@@ -15,6 +16,7 @@ const Home = () => {
       <SectionFour />
       <SectionFive />
       <SectionSix />
+      <AssociationsSection />
       <SectionSeven />
     </>
   );

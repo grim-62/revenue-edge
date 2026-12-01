@@ -3,6 +3,15 @@ import { Link } from "react-router-dom";
 import { deferGsap } from "../deferGsap";
 import ConsultationButton from "./ConsultationButton";
 
+const OPEN = "9:30 am";
+const CLOSE = "6:00 pm";
+
+const BUSINESS_HOURS = [
+  ...["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map((day) => ({ day, open: OPEN, close: CLOSE })),
+  { day: "Saturday", closed: true },
+  { day: "Sunday", closed: true },
+];
+
 /* Needs this as the first line of src/index.css:
    @import url("https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&display=swap"); */
 const HEADING_FONT = '"Archivo", ui-sans-serif, system-ui, sans-serif';
@@ -60,9 +69,9 @@ const ICONS = {
   ),
 };
 
-function Column({ title, children }) {
+function Column({ title, className = "", children }) {
   return (
-    <div className="ft-col">
+    <div className={`ft-col ${className}`}>
       <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">
         {title}
       </p>
@@ -94,6 +103,7 @@ function AppLink({ href, children, ...props }) {
  *   links     – [{ label, href }]            main navigation
  *   services  – [{ label, href }]            service links
  *   contact   – { phone, email, address }    only the ones you pass are shown
+ *   hours     – [{ day, open, close, closed }]  opening hours (defaults to src/data/businessHours.js, pass false to hide)
  *   socials   – [{ label: "LinkedIn" | "Instagram" | "Facebook", href }]
  *   legal     – [{ label, href }]            e.g. Privacy, Terms
  *   ctaHref   – where the "Book a consultation" button goes
@@ -102,12 +112,14 @@ export default function Footer({
   links = DEFAULT_LINKS,
   services = DEFAULT_SERVICES,
   contact = {},
+  hours = BUSINESS_HOURS,
   socials = [],
   legal = [],
   ctaHref = "/contact",
 }) {
   const root = useRef(null);
   const hasContact = contact.phone || contact.email || contact.address;
+  const hasHours = Array.isArray(hours) && hours.length > 0;
 
   useEffect(() => deferGsap((gsap, ScrollTrigger) => {
     const ctx = gsap.context(() => {
@@ -183,8 +195,8 @@ export default function Footer({
           </div>
 
           {/* Columns */}
-          <div className="ft-grid mt-14 flex flex-col gap-12 border-t border-white/10 pt-12 md:mt-20 md:flex-row md:justify-between">
-            <div className="ft-brand max-w-xs">
+          <div className="ft-grid mt-14 flex flex-col gap-12 border-t border-white/10 pt-12 md:mt-20 md:flex-row md:justify-between md:gap-10">
+            <div className="ft-brand max-w-xs shrink-0">
               <div className="mix-blend-screen">
                 <img
                   src="/reta.webp"
@@ -223,7 +235,8 @@ export default function Footer({
               )}
             </div>
 
-            <div className="grid grid-cols-2 gap-x-10 gap-y-12 sm:gap-x-16 md:flex md:gap-20">
+            {/* Link columns + opening hours: two columns on phones, wraps neatly on tablets */}
+            <div className="grid min-w-0 grid-cols-2 gap-x-10 gap-y-12 sm:gap-x-16 md:flex md:flex-wrap md:justify-end md:gap-x-14 lg:gap-x-16">
               <Column title="Navigate">
                 {links.map((l) => (
                   <AppLink key={l.label} href={l.href} className={linkCls}>
@@ -260,6 +273,30 @@ export default function Footer({
                       {contact.address}
                     </span>
                   )}
+                </Column>
+              )}
+
+              {hasHours && (
+                <Column title="Opening hours" className="col-span-2 md:col-span-1">
+                  <dl className="grid gap-2.5 text-[15px] md:min-w-[14.5rem]">
+                    {hours.map((h) => (
+                      <div
+                        key={h.day}
+                        className="flex items-baseline justify-between gap-6"
+                      >
+                        <dt className="text-white/75">{h.day}</dt>
+                        <dd
+                          className={
+                            h.closed
+                              ? "font-medium text-white/40"
+                              : "font-medium text-white"
+                          }
+                        >
+                          {h.closed ? "Closed" : `${h.open} – ${h.close}`}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
                 </Column>
               )}
             </div>

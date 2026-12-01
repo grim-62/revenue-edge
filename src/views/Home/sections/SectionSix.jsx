@@ -287,8 +287,8 @@ export default function SectionSix({
       ref={root}
       className="overflow-x-clip px-3 py-6 sm:px-5"
     >
-      <div className="mx-auto max-w-[1400px] px-2 py-16 sm:px-6 md:py-24">
-        <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-[1760px] px-2 py-16 sm:px-6 md:py-24">
+        <div className="mx-auto max-w-[1500px]">
           <div
             className="tm-line h-px w-full"
             style={{ backgroundColor: C.primary }}
@@ -296,12 +296,12 @@ export default function SectionSix({
         </div>
 
         {/* Header + arrows */}
-        <div className="tm-head mx-auto mt-10 flex max-w-6xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="tm-head mx-auto mt-10 flex max-w-[1500px] flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <h2
               aria-label="What our clients say"
               style={{ fontFamily: HEADING_FONT, color: C.primary }}
-              className="text-[clamp(2rem,4.6vw,4rem)] font-black uppercase leading-[1] tracking-[-0.035em]"
+              className="text-[clamp(2rem,4.6vw,4rem)] font-black uppercase font-bold leading-[1] tracking-[-0.035em]"
             >
               <span aria-hidden="true">
                 <Words text="What our clients say" />
@@ -338,7 +338,7 @@ export default function SectionSix({
         <div
           ref={track}
           onScroll={measure}
-          className="tm-track mx-auto mt-10 flex max-w-6xl snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="tm-track mx-auto mt-10 flex max-w-[1500px] snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           tabIndex={0}
           aria-label="Client reviews"
         >
@@ -412,7 +412,7 @@ export default function SectionSix({
         </div>
 
         {/* Link to the full reviews page */}
-        <div className="tm-more mx-auto mt-8 flex max-w-6xl justify-center">
+        <div className="tm-more mx-auto mt-8 flex max-w-[1500px] justify-center">
           <ConsultationButton
             href={reviewsHref}
             label="Read all reviews"
@@ -423,7 +423,7 @@ export default function SectionSix({
 
         {/* Promo banner */}
         <div
-          className="tm-promo mx-auto mt-14 max-w-6xl overflow-hidden rounded-[2rem] px-6 py-10 sm:px-12 sm:py-14 md:grid md:grid-cols-[1.4fr_1fr] md:items-center md:gap-10"
+          className="tm-promo mx-auto mt-14 max-w-[1500px] overflow-hidden rounded-[2rem] px-6 py-10 sm:px-12 sm:py-14 md:grid md:grid-cols-[1.4fr_1fr] md:items-center md:gap-10"
           style={{ backgroundColor: C.accent }}
         >
           <div>

@@ -120,7 +120,7 @@ function Sticker({ name }) {
 
 /* Each word sits in a mask so it can slide up into view */
 const Word = ({ children, cls = "st-word" }) => (
-  <span className="inline-block overflow-hidden py-[0.05em] align-bottom">
+  <span className="inline-block font-semibold overflow-hidden py-[0.05em]  align-bottom">
     <span className={`${cls} inline-block will-change-transform`}>{children}</span>
   </span>
 );
@@ -257,7 +257,7 @@ function PhotoCard({ item, src, className = "" }) {
 function TextBlock({ item }) {
   const Art = ART[item.art];
   return (
-    <div className="wy-text mx-auto flex max-w-md flex-col items-center text-center">
+    <div className="wy-text mx-auto flex max-w-md flex-col items-center text-center xl:max-w-xl">
       <div className="h-28 w-28 sm:h-32 sm:w-32">
         <Art />
       </div>
@@ -393,7 +393,7 @@ export default function SectionTwo({ images = DEFAULT_IMAGES }) {
 
   return (
     <section id="who-we-work-with" ref={root} className="overflow-x-clip px-3 py-6 sm:px-5">
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-[1760px]">
         {/* Statement card */}
         <div
           className="st-card relative mx-auto max-w-full overflow-hidden rounded-[1.75rem] px-5 py-10 text-center sm:rounded-[2rem] sm:px-8 sm:py-14 md:px-12 md:py-10"
@@ -411,7 +411,7 @@ export default function SectionTwo({ images = DEFAULT_IMAGES }) {
 
             <p
               style={{ fontFamily: HEADING_FONT }}
-              className="mt-6 max-w-4xl text-[clamp(1.5rem,3.8vw,3.25rem)] font-bold uppercase leading-[1.18] tracking-[-0.025em] text-white sm:mt-7"
+              className="mt-6 max-w-[1500px] text-[clamp(1.5rem,3.8vw,3.25rem)] font-semibold uppercase leading-[1.18] tracking-[-0.025em] text-white sm:mt-7 min-[1700px]:text-[clamp(3.25rem,3.6vw,5rem)]"
             >
               <span aria-hidden="true">
                 {STATEMENT.map((line, li) => (
@@ -436,7 +436,7 @@ export default function SectionTwo({ images = DEFAULT_IMAGES }) {
         <div className="px-2 pb-10 pt-16 sm:px-6 md:pb-16 md:pt-16">
           <div className="wy-line h-px w-full" style={{ backgroundColor: C.primary }} />
 
-          <div className="wy-head mx-auto mt-12 flex max-w-3xl flex-col items-center text-center md:mt-16">
+          <div className="wy-head mx-auto mt-12 flex max-w-4xl flex-col items-center text-center md:mt-16">
             <h2
               aria-label="Who We Work With"
               style={{ fontFamily: HEADING_FONT, color: C.primary }}
@@ -451,9 +451,9 @@ export default function SectionTwo({ images = DEFAULT_IMAGES }) {
             </p>
           </div>
 
-          <div className="mx-auto mt-14 max-w-5xl space-y-14 md:mt-20 md:space-y-24">
+          <div className="mx-auto mt-14 max-w-[1500px] space-y-14 md:mt-20 md:space-y-28">
             {AUDIENCES.map((a, i) => (
-              <div key={a.id} className="wy-row grid items-center gap-8 md:grid-cols-2 md:gap-16">
+              <div key={a.id} className="wy-row grid items-center gap-8 md:grid-cols-2 md:gap-16 xl:gap-24">
                 <PhotoCard item={a} src={images?.[a.id]} className={i % 2 === 1 ? "md:order-2" : ""} />
                 <TextBlock item={a} />
               </div>

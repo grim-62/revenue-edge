@@ -161,10 +161,10 @@ export default function SectionSeven({ endpoint, onSubmit }) {
     >
       <style>{REVEAL_CSS}</style>
 
-      <div className="mx-auto max-w-[1400px] px-0 py-10 sm:px-2 md:py-16">
+      <div className="mx-auto max-w-[1760px] px-0 py-10 sm:px-2 md:py-16">
         <div
           className="
-    ct-card mx-auto grid max-w-6xl grid-cols-1
+    ct-card mx-auto grid max-w-[1500px] grid-cols-1
     items-start gap-6 overflow-hidden rounded-[2rem]
     border border-[#CBD5E1] bg-white p-4
     shadow-[0_40px_90px_-40px_rgba(0,16,34,0.45)]

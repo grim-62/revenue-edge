@@ -154,9 +154,9 @@ export default function HeroSection({
   return (
     <section id="home" ref={root} className="scroll-mt-24 px-3 pb-6 pt-20 sm:px-5 sm:pt-24">
       <div
-        className="mx-auto max-w-350 rounded-4xl px-5 sm:py-12 sm:rounded-[2.5rem] sm:px-10  md:py-24 lg:py-10"
+        className="mx-auto max-w-[1760px] rounded-4xl px-5 sm:py-12 sm:rounded-[2.5rem] sm:px-10 md:py-24 lg:py-10"
       >
-        <div className="mx-auto flex max-w-5xl flex-col items-center text-center lg:max-w-7xl">
+        <div className="mx-auto flex max-w-5xl flex-col items-center text-center lg:max-w-[1600px]">
           {/* badge */}
           <div
             className="hero-badge inline-flex items-center gap-2 rounded-full  px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] sm:text-xs"
@@ -170,7 +170,7 @@ export default function HeroSection({
           <h1
             aria-label="Financial clarity to accelerate your growth"
             style={{ fontFamily: HEADING_FONT }}
-            className="mt-5 text-[clamp(3rem,6.4vw,5.9rem)] font-black uppercase leading-[1.05] tracking-[-0.035em] lg:max-w-6xl lg:text-[clamp(3.5rem,5vw,5.25rem)]"
+            className="mt-5 text-[clamp(3rem,6.4vw,5.9rem)] font-black  uppercase leading-[1.05] tracking-[-0.035em] lg:text-[clamp(3.5rem,5vw,5.25rem)] min-[1700px]:text-[clamp(5.25rem,5.4vw,8rem)]"
           >
             <span aria-hidden="true">
               {LINES.map((l, i) => (

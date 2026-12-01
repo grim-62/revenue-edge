@@ -198,10 +198,10 @@ const CategoryRow = memo(function CategoryRow({ cat, index, isOpen, img, href, o
         className={`grid transition-[grid-template-rows] duration-500 ease-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
       >
         <div className="overflow-hidden">
-          <div className="grid gap-10 pb-12 pt-2 md:grid-cols-2 md:items-center md:gap-16">
+          <div className="grid gap-10 pb-12 pt-2 md:grid-cols-2 md:items-center md:gap-16 xl:gap-24">
             {/* services list */}
             <div>
-              <p className="max-w-md text-base leading-relaxed" style={{ color: C.textSecondary }}>
+              <p className="max-w-md text-base leading-relaxed xl:max-w-xl" style={{ color: C.textSecondary }}>
                 {cat.intro}
               </p>
               <ul className="mt-8">
@@ -242,7 +242,7 @@ const CategoryRow = memo(function CategoryRow({ cat, index, isOpen, img, href, o
 
             {/* illustration */}
             <div
-              className="relative mx-auto aspect-[5/4] w-full max-w-lg scale-90 -rotate-[5deg] rounded-[2rem] border p-10 opacity-0 transition-[opacity,transform] duration-700 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-data-[open=true]/panel:scale-100 group-data-[open=true]/panel:rotate-0 group-data-[open=true]/panel:opacity-100 group-data-[open=true]/panel:delay-150 motion-reduce:scale-100 motion-reduce:rotate-0 motion-reduce:opacity-100 motion-reduce:transition-none sm:p-14"
+              className="relative mx-auto aspect-[5/4] w-full max-w-lg scale-90 -rotate-[5deg] rounded-[2rem] border p-10 opacity-0 transition-[opacity,transform] duration-700 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-data-[open=true]/panel:scale-100 group-data-[open=true]/panel:rotate-0 group-data-[open=true]/panel:opacity-100 group-data-[open=true]/panel:delay-150 motion-reduce:scale-100 motion-reduce:rotate-0 motion-reduce:opacity-100 motion-reduce:transition-none sm:p-14 xl:max-w-2xl"
               style={{ backgroundColor: C.primaryLight, borderColor: C.border }}
             >
               {img ? (
@@ -337,7 +337,7 @@ export default function SectionThree({ images, allServicesHref = "/services" }) 
 
   return (
     <section id="services" ref={root} className="bg-white px-3 py-6 sm:px-5">
-      <div className="mx-auto max-w-[1400px] px-2 py-16 sm:px-6 md:py-24">
+      <div className="mx-auto max-w-[1760px] px-2 py-16 sm:px-6 md:py-24">
         {/* Header */}
         <div className="sv-head mx-auto flex max-w-3xl flex-col items-center text-center">
           <span
@@ -349,7 +349,7 @@ export default function SectionThree({ images, allServicesHref = "/services" }) 
           </span>
           <h2
             style={{ fontFamily: HEADING_FONT, color: C.primary }}
-            className="mt-5 text-[clamp(2.4rem,7vw,6rem)] font-black uppercase leading-[1] tracking-[-0.035em]"
+            className="mt-5 text-[clamp(2.4rem,7vw,6rem)] font-black font-bold uppercase leading-[1] tracking-[-0.035em]"
           >
             Our Services
           </h2>

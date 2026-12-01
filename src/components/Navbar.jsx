@@ -12,6 +12,16 @@ const NAVIGATION = [
 
 const CTA = { label: "Book a consultation", href: "/contact" };
 
+/* Messages that rotate in the announcement bar */
+const ANNOUNCEMENTS = [
+  { text: "Plan ahead for the 2027 tax year.", label: "Book a free consultation", to: "/contact" },
+  { text: "Registered tax agents with upfront fixed pricing.", label: "See our services", to: "/services" },
+  { text: "Proactive advice for founders, investors and corporates.", label: "About us", to: "/about" },
+];
+
+/* Max width of the navbar + announcement bar content (wide screens use ~95% of the viewport up to this cap) */
+const WIDE = "max-w-[1760px]";
+
 /* Which nav item matches the current URL */
 function getActiveHref(path) {
   if (path === "/services" || path.startsWith("/services/") || path.startsWith("/service/")) return "/services";
@@ -42,6 +52,118 @@ function ChevronIcon({ className = "" }) {
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className={`h-4 w-4 ${className}`} stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
       <path d="M6 9l6 6 6-6" />
     </svg>
+  );
+}
+
+/* ───────── Announcement bar: rotating message, pill link, pill phone number ───────── */
+function AnnouncementTicker({ paused }) {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (paused || ANNOUNCEMENTS.length < 2) return undefined;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const id = setInterval(() => setIndex((i) => (i + 1) % ANNOUNCEMENTS.length), 5000);
+    return () => clearInterval(id);
+  }, [paused]);
+
+  return (
+    <div className="relative h-full min-w-0 flex-1" aria-live="off">
+      {ANNOUNCEMENTS.map((item, i) => {
+        const active = i === index;
+        return (
+          <p
+            key={item.to + item.label}
+            aria-hidden={!active}
+            className={`absolute inset-0 flex min-w-0 flex-col justify-center text-[10px] leading-tight transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none sm:flex-row sm:items-center sm:gap-2.5 sm:text-xs ${
+              active ? "translate-y-0 opacity-100" : i < index || (index === 0 && i === ANNOUNCEMENTS.length - 1) ? "-translate-y-3 opacity-0" : "translate-y-3 opacity-0"
+            }`}
+          >
+            <span className="truncate font-medium text-white/95">{item.text}</span>
+            <Link
+              to={item.to}
+              tabIndex={active ? 0 : -1}
+              className="group/ann inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 font-semibold text-white outline-none ring-1 ring-white/20 transition-[background-color,color,transform] duration-300 hover:bg-white hover:text-[#1B2557] focus-visible:ring-2 focus-visible:ring-white"
+            >
+              {item.label}
+              <span aria-hidden="true" className="transition-transform duration-300 group-hover/ann:translate-x-0.5">&rarr;</span>
+            </Link>
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
+function AnnouncementBar({ closing, onClose }) {
+  const [paused, setPaused] = useState(false);
+
+  return (
+    <aside
+      aria-label="Announcement"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      className={`fixed inset-x-0 top-0 z-[60] h-11 overflow-hidden text-white transition-[transform,opacity] duration-500 ease-out md:h-9 ${
+        closing ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"
+      }`}
+      style={{ backgroundImage: "linear-gradient(90deg, #1B2557 0%, #27346F 35%, #0B3D91 65%, #27346F 100%)" }}
+    >
+      <style>{`
+        @keyframes ann-sheen { from { transform: translateX(-120%); } to { transform: translateX(520%); } }
+        .ann-sheen { animation: ann-sheen 6s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .ann-sheen { animation: none; display: none; } }
+      `}</style>
+
+      {/* slow light sweep across the bar */}
+      <span aria-hidden="true" className="ann-sheen pointer-events-none absolute inset-y-0 left-0 w-1/5 bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+      {/* soft glow on the left */}
+      <span aria-hidden="true" className="pointer-events-none absolute -left-10 top-1/2 h-24 w-48 -translate-y-1/2 rounded-full bg-[#BCD0FF]/20 blur-2xl" />
+
+      <div className={`relative mx-auto flex h-full ${WIDE} items-center justify-between gap-3 px-4 sm:px-5`}>
+        <div className="flex h-full min-w-0 flex-1 items-center gap-3">
+          <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-[#BCD0FF] px-2.5 py-0.5 text-[10px] font-bold text-[#001022] sm:inline-flex">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0B3D91] opacity-60 motion-reduce:hidden" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#0B3D91]" />
+            </span>
+            New
+          </span>
+          <AnnouncementTicker paused={paused} />
+        </div>
+
+        <div className="hidden shrink-0 items-center gap-3 text-xs sm:flex">
+          <span className="inline-flex items-center gap-1.5 text-white/75">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" />
+              <circle cx="12" cy="10" r="2.4" />
+            </svg>
+            Find a Branch Near you
+          </span>
+          <span aria-hidden="true" className="h-4 w-px bg-white/25" />
+          <a
+            href="tel:130047399"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-semibold outline-none ring-1 ring-white/15 transition-[background-color,transform] duration-300 hover:-translate-y-px hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M7 3h3l2 5-2 1.5a15 15 0 0 0 4.5 4.5L16 12l5 2v3c0 1.1-.9 2-2 2C10 19 5 14 5 5c0-1.1.9-2 2-2Z" />
+            </svg>
+            1300 47 399
+          </a>
+        </div>
+
+        <button
+          type="button"
+          aria-label="Close announcement"
+          onClick={onClose}
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-full outline-none transition-[background-color,transform] duration-300 hover:rotate-90 hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+    </aside>
   );
 }
 
@@ -222,13 +344,19 @@ function MobileServices({ open, onNavigate, pathname }) {
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [announcementVisible, setAnnouncementVisible] = useState(true);
+  const [announcementClosing, setAnnouncementClosing] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const location = useLocation();
+  const showAnnouncement = location.pathname === "/" && announcementVisible;
+  /* while the bar slides away the navbar and spacer already move up, so the page glides instead of jumping */
+  const barShown = showAnnouncement && !announcementClosing;
   const current = getActiveHref(location.pathname);
   const wrapRef = useRef(null);
   const buttonRef = useRef(null);
   const closeTimer = useRef(0);
+  const announceTimer = useRef(0);
 
   /* scroll state: only changes shadow/opacity, never the size of the bar */
   useEffect(() => {
@@ -282,7 +410,19 @@ export default function Navbar() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  useEffect(() => () => clearTimeout(closeTimer.current), []);
+  useEffect(() => () => {
+    clearTimeout(closeTimer.current);
+    clearTimeout(announceTimer.current);
+  }, []);
+
+  const closeAnnouncement = useCallback(() => {
+    setAnnouncementClosing(true);
+    clearTimeout(announceTimer.current);
+    announceTimer.current = setTimeout(() => {
+      setAnnouncementVisible(false);
+      setAnnouncementClosing(false);
+    }, 500);
+  }, []);
 
   const openServices = useCallback(() => {
     clearTimeout(closeTimer.current);
@@ -301,8 +441,16 @@ export default function Navbar() {
 
   return (
     <>
-    <div aria-hidden="true" className="h-[4.75rem] md:h-[5.25rem]" />
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
+    {showAnnouncement && <AnnouncementBar closing={announcementClosing} onClose={closeAnnouncement} />}
+    <div
+      aria-hidden="true"
+      className={`transition-[height] duration-500 ease-out ${barShown ? "h-[7.5rem]" : "h-[4.75rem] md:h-[5.25rem]"}`}
+    />
+    <header
+      className={`fixed inset-x-0 z-50 px-3 pt-3 transition-[top] duration-500 ease-out sm:px-5 ${
+        barShown ? "top-11 md:top-9" : "top-0"
+      }`}
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-5 focus:top-5 focus:z-50 focus:rounded-full focus:bg-[#001022] focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
@@ -310,7 +458,7 @@ export default function Navbar() {
         Skip to content
       </a>
 
-      <div ref={wrapRef} className="relative mx-auto max-w-[1400px]">
+      <div ref={wrapRef} className={`relative mx-auto ${WIDE}`}>
         <nav
           aria-label="Main navigation"
           className={`flex h-16 items-center justify-between rounded-2xl border border-white/70 px-3 backdrop-blur-xl transition-[background-color,box-shadow] duration-300 sm:px-4 md:h-[4.5rem] ${
@@ -499,4 +647,4 @@ export default function Navbar() {
     </header>
     </>
   );
-}
+} 
