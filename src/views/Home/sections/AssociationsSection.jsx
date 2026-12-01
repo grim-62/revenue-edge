@@ -12,15 +12,15 @@ const C = {
 };
 
 /* ───────── Your logos ─────────
-   Save the PNGs in  public/associations/  with these names (or pass your own list with the
-   `logos` prop). `href` is optional: add it and the tile becomes a link.
-   If a file is missing, the organisation name is shown instead, so the layout never breaks. */
+   Files live in  public/associations/  (names are case-sensitive on the live site).
+   `href` = the association's own website, opened in a new tab.
+   If a picture is missing, the organisation name is shown instead, so nothing breaks. */
 const DEFAULT_LOGOS = [
-  { name: "Tax Practitioners Board", src: "/associations/tpb.png" },
-  { name: "Institute of Public Accountants", src: "/associations/ipa.png" },
-  { name: "Xero", src: "/associations/xero.png" },
-  { name: "Intuit QuickBooks", src: "/associations/quickbooks.png" },
-  { name: "MYOB", src: "/associations/myob.png", href: "https://www.myob.com/au" },
+  { name: "Tax Practitioners Board", src: "/associations/tpb.webp", href: "https://www.tpb.gov.au" },
+  { name: "Institute of Public Accountants", src: "/associations/IPA.webp", href: "https://www.publicaccountants.org.au" },
+  { name: "Xero", src: "/associations/xero.webp", href: "https://www.xero.com/au/" },
+  { name: "Intuit QuickBooks", src: "/associations/intuit.webp", href: "https://quickbooks.intuit.com/au/" },
+  { name: "MYOB", src: "/associations/myob.webp", href: "https://www.myob.com/au" },
 ];
 
 /* Entrance + idle motion: plain CSS (transform + opacity only), switched on by an
@@ -65,71 +65,60 @@ const ArrowUpRight = () => (
   </svg>
 );
 
-/* One logo tile: lifts, lights up and sweeps a shine on hover */
+/* One logo tile: lifts, lights up and sweeps a shine on hover. The whole tile links to the
+   association's website. */
 function LogoTile({ logo, index }) {
   const [failed, setFailed] = useState(false);
-
-  const body = (
-    <span
-      className="group/tile relative grid h-24 w-full place-items-center overflow-hidden rounded-2xl border bg-white px-6 transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_40px_-24px_rgba(0,16,34,0.4)] focus-visible:-translate-y-1.5 sm:h-28"
-      style={{ borderColor: C.border }}
-    >
-      {/* soft blue wash that fades in on hover */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/tile:opacity-100"
-        style={{ background: `radial-gradient(80% 90% at 50% 0%, ${C.primaryLight}, transparent 75%)` }}
-      />
-      {/* shine sweep */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-[130%] -skew-x-12 bg-gradient-to-r from-transparent via-white/90 to-transparent transition-transform duration-[900ms] ease-out group-hover/tile:translate-x-[420%]"
-      />
-
-      {failed ? (
-        <span className="relative text-center text-sm font-bold leading-snug" style={{ color: C.primary }}>
-          {logo.name}
-        </span>
-      ) : (
-        <img
-          src={logo.src}
-          alt={logo.href ? "" : logo.name}
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-          onError={() => setFailed(true)}
-          className="relative max-h-14 w-auto max-w-full object-contain transition-transform duration-500 ease-out group-hover/tile:scale-110 sm:max-h-16"
-        />
-      )}
-
-      {logo.href && (
-        <span
-          aria-hidden="true"
-          className="absolute right-2.5 top-2.5 grid h-6 w-6 place-items-center rounded-full opacity-0 transition-opacity duration-300 group-hover/tile:opacity-100"
-          style={{ backgroundColor: C.primary, color: "#fff" }}
-        >
-          <ArrowUpRight />
-        </span>
-      )}
-    </span>
-  );
 
   return (
     <li className="as-tile" style={{ transitionDelay: `${0.55 + index * 0.11}s` }}>
       <div className="as-float" style={{ animationDelay: `${index * 0.6}s` }}>
-        {logo.href ? (
-          <a
-            href={logo.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${logo.name} (opens in a new tab)`}
-            className="block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D91] focus-visible:ring-offset-4"
+        <a
+          href={logo.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${logo.name} website (opens in a new tab)`}
+          className="group/tile relative grid h-24 w-full place-items-center overflow-hidden rounded-2xl border bg-white px-6 outline-none transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_40px_-24px_rgba(0,16,34,0.4)] focus-visible:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-[#0B3D91] focus-visible:ring-offset-2 sm:h-28"
+          style={{ borderColor: C.border }}
+        >
+          {/* soft blue wash that fades in on hover */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/tile:opacity-100"
+            style={{ background: `radial-gradient(80% 90% at 50% 0%, ${C.primaryLight}, transparent 75%)` }}
+          />
+          {/* shine sweep */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-[130%] -skew-x-12 bg-gradient-to-r from-transparent via-white/90 to-transparent transition-transform duration-[900ms] ease-out group-hover/tile:translate-x-[420%]"
+          />
+
+          {failed ? (
+            <span className="relative text-center text-sm font-bold leading-snug" style={{ color: C.primary }}>
+              {logo.name}
+            </span>
+          ) : (
+            <img
+              src={logo.src}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              onError={() => setFailed(true)}
+              /* multiply hides a white background on logos that do not have a transparent one */
+              className="relative max-h-14 w-auto max-w-full object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover/tile:scale-110 sm:max-h-[4.25rem]"
+            />
+          )}
+
+          {/* link arrow */}
+          <span
+            aria-hidden="true"
+            className="absolute right-2.5 top-2.5 grid h-6 w-6 place-items-center rounded-full opacity-0 transition-opacity duration-300 group-hover/tile:opacity-100 group-focus-visible/tile:opacity-100"
+            style={{ backgroundColor: C.primary, color: "#fff" }}
           >
-            {body}
-          </a>
-        ) : (
-          body
-        )}
+            <ArrowUpRight />
+          </span>
+        </a>
       </div>
     </li>
   );
@@ -178,7 +167,7 @@ export default function AssociationsSection({ logos = DEFAULT_LOGOS }) {
                 id="associations-heading"
                 aria-label="Our Associations"
                 style={{ fontFamily: HEADING_FONT, color: C.primary }}
-                className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-extrabold uppercase leading-[1.05] tracking-[-0.03em]"
+                className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-semibold uppercase leading-[1.05] tracking-[-0.025em]"
               >
                 <span aria-hidden="true">
                   <Words text="Our Associations" />
@@ -209,7 +198,7 @@ export default function AssociationsSection({ logos = DEFAULT_LOGOS }) {
             </div>
           </div>
 
-          {/* bottom hairline, same as the reference */}
+          {/* bottom hairline */}
           <span
             aria-hidden="true"
             className="as-line mt-10 block h-px w-full"
